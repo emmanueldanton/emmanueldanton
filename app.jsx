@@ -1,5 +1,22 @@
 /* global React, ReactDOM */
 const { useState, useEffect, useRef } = React;
+
+/* Proportions sous la largeur d'un téléphone (zoom « A A » de Safari, zoom fort du navigateur) :
+   --zp garde l'en-tête et le héros tels qu'à 360 px ; --zt laisse le texte des sections grandir, mais moins vite que l'écran.
+   Les deux valent 1 à partir de 360 et 280 px. Utilisées dans portfolio.css avec la propriété zoom. */
+(function() {
+  var racine = document.documentElement, avant = 0;
+  function noter() {
+    var l = racine.clientWidth;
+    if (!l || l === avant) return;
+    avant = l;
+    racine.style.setProperty("--zp", Math.min(1, l / 360).toFixed(4));
+    racine.style.setProperty("--zt", Math.min(1, l / (187.6 + .33 * l)).toFixed(4));
+  }
+  noter();
+  window.addEventListener("resize", noter);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", noter);
+})();
 /* Langue : ?lang=xx, puis choix mémorisé, puis langue du navigateur. Hors français : anglais. */
 const LANGS = ["fr", "en"];
 function pickLang() {
@@ -187,7 +204,8 @@ function Nav({ scrolled, active, onOpenAbout }) {
     function ajuster() {
       nav.removeAttribute("data-serre");
       for (var palier = 1; palier <= 4; palier++) {
-        if (droite.getBoundingClientRect().right <= wrap.getBoundingClientRect().right - 2) return;
+        var r = wrap.getBoundingClientRect();
+        if (droite.getBoundingClientRect().right <= r.right - 2 * r.width / wrap.offsetWidth) return;
         nav.setAttribute("data-serre", "1 2 3 4".slice(0, palier * 2 - 1));
       }
     }
@@ -199,13 +217,15 @@ function Nav({ scrolled, active, onOpenAbout }) {
   }, []);
 
   // Zoom à deux doigts : l'en-tête suit la partie visible de la page et garde sa taille, au lieu de sortir de l'écran.
+  // On compare les largeurs et non visualViewport.scale : avec le zoom « A A », Safari donne scale = 1,25
+  // alors que la page est déjà à la bonne largeur et qu'il n'y a rien à compenser.
   useEffect(function() {
     var vv = window.visualViewport, nav = navRef.current, attente = 0;
     if (!vv) return;
     function suivre() {
       attente = 0;
-      var k = 1 / vv.scale;
-      nav.style.transform = vv.scale > 1.01
+      var k = vv.width / document.documentElement.clientWidth;
+      nav.style.transform = k < .99
         ? "translate(" + vv.offsetLeft + "px," + (vv.offsetTop - nav.offsetTop * (1 - k)) + "px) scale(" + k + ")"
         : "";
     }

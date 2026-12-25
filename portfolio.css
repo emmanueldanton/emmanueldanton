@@ -1952,9 +1952,9 @@ a:has(> .ar), button:has(> .ar){ white-space:nowrap; }
 .nav[data-serre~="4"] .brand-nom{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
 /* Menu ouvert : jamais plus haut que l'écran, il défile à l'intérieur */
-.nav-menu{ max-height:calc(100vh - 92px); max-height:calc(100dvh - 92px); overflow-y:auto; overscroll-behavior:contain; }
+.nav-menu{ max-height:calc(100vh / var(--zp, 1) - 92px); max-height:calc(100dvh / var(--zp, 1) - 92px); overflow-y:auto; overscroll-behavior:contain; }
 .nav-menu a{ flex-shrink:0; }
-@media(max-height:540px){
+@media(max-height:540px) and (min-aspect-ratio:3/4){
   .nav-menu a{ font-size:20px; padding:11px 16px; }
 }
 @media(max-height:540px) and (min-width:480px){
@@ -1962,13 +1962,8 @@ a:has(> .ar), button:has(> .ar){ white-space:nowrap; }
 }
 
 /* Héros : le portrait reste lisible quand la fenêtre est très basse, les boutons ne dépassent jamais */
-@media(max-width:560px) and (max-height:480px){ .hx{ --hx-d:min(44vw, 200px); } }
+@media(max-width:560px) and (max-height:480px) and (min-aspect-ratio:3/4){ .hx{ --hx-d:min(44vw, 200px); } }
 @media(max-width:560px){ .hx-actions{ flex-wrap:wrap; } }
-@media(max-width:345px){
-  .hx-actions{ gap:6px; }
-  .hx-actions .hx-btn, .t-bleu .hx-actions .hx-btn, .hx-actions .hx-btn:has(.ar--pill), .t-bleu .hx-actions .hx-btn:has(.ar--pill){ padding:0 5px 0 11px; gap:5px; font-size:12.5px; }
-  .hx-actions .ar--pill{ width:26px; height:26px; }
-}
 @media(max-width:900px){ .kb{ grid-template-columns:minmax(0, 1fr); } }
 @media(max-width:319px){
   .hx-stage, .sb-tiles{ grid-template-columns:minmax(0, 1fr); }
@@ -1977,3 +1972,35 @@ a:has(> .ar), button:has(> .ar){ white-space:nowrap; }
 }
 /* Tablette et ordinateur zoomé : le petit graphique ne touche plus le nom */
 @media(min-width:561px) and (max-width:1000px){ img.hx-spark--1.hx-chart{ top:0; } }
+
+/* Page plus étroite qu'un téléphone (zoom « A A » de Safari, navigateur à 400 % et plus) :
+   l'en-tête et le héros gardent leurs proportions, le texte des sections continue de grandir sans déborder.
+   --zp et --zt sont calculées dans app.jsx. */
+@media(max-width:359px){
+  .nav{ top:calc(10px * var(--zp, 1)); }
+  .nav .wrap, .nav-menu, .scroll-top, .cvc-card{ zoom:var(--zp, 1); }
+  .hx{ padding:calc(96px * var(--zp, 1)) 0 calc(32px * var(--zp, 1)); }
+  .hx-giant{ margin-top:calc(8px * var(--zp, 1)); }
+  .hx-stage{ gap:calc(10px * var(--zp, 1)); }
+  .hx > .wrap{ padding-left:calc(20px * var(--zp, 1)); padding-right:calc(20px * var(--zp, 1)); }
+  .hx-tags, .hx-mission, .hx-actions, .hero-marquee{ zoom:var(--zp, 1); }
+  /* image agrandie : boutons à l'échelle, photo toujours visible */
+  .zm{ padding:calc(56px * var(--zp, 1)) calc(16px * var(--zp, 1)) calc(86px * var(--zp, 1)); }
+  .zm-x, .zm-nav, .zm-fig figcaption{ zoom:var(--zp, 1); }
+  .zm-fig img{ max-height:calc(100svh - 240px * var(--zp, 1)); }
+}
+@media(max-width:359px) and (max-aspect-ratio:3/4){
+  .hx{ --hx-d:min(48vw, 25svh); }
+}
+@media(max-width:279px){
+  .section{ padding:calc(72px * var(--zt, 1)) 0; }
+  .section > .wrap, .fc > .wrap, .dw-in, .dw-end-in{ zoom:var(--zt, 1); }
+  /* grands titres : même place à l'écran quel que soit le zoom, jamais coupés au milieu d'un mot (1.286 = 360 / 280) */
+  .section-title.st, .kb h2{ font-size:calc(38px * 1.286 * var(--zp, 1) / var(--zt, 1)); }
+  .skx, .sb-grid{ grid-template-columns:minmax(0, 1fr); }
+  .sb-quote figcaption > *, .skx > *, .skx-t{ min-width:0; }
+  .sb-name{ white-space:normal; }
+  .pb{ grid-template-columns:repeat(4, 86%); }
+  .pb-card h3{ font-size:calc(26px * 1.286 * var(--zp, 1) / var(--zt, 1)); }
+  .skx-t{ font-size:calc(22px * 1.286 * var(--zp, 1) / var(--zt, 1)); }
+}
