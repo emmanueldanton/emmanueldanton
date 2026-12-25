@@ -259,7 +259,7 @@ function Hero({ onOpenAbout }) {
 
           <div className="hx-figure">
             <div className="hx-disc"></div>
-            <div className="hx-cut"><img src="assets/photos/hero-detoure.webp" alt={D.hero.photoAlt} /></div>
+            <div className="hx-cut"><img src="assets/photos/hero-detoure.webp" alt={D.hero.photoAlt} fetchpriority="high" width="1040" height="884" ref={function(el) { if (el && el.complete) el.classList.add("is-ready"); }} onLoad={function(e) { e.currentTarget.classList.add("is-ready"); }} /></div>
             {BLEU ? <img className="hx-spark hx-spark--1 hx-chart" src="assets/photos/chart-bars.webp" alt="" /> : <svg className="hx-spark hx-spark--1" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d={spark}/></svg>}
             {BLEU ? <img className="hx-spark hx-spark--2 hx-chart" src="assets/photos/chart-donut.webp" alt="" /> : <svg className="hx-spark hx-spark--2" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d={spark}/></svg>}
           </div>
@@ -424,7 +424,7 @@ function DetailEnd({ next }) {
           </span>
         </button>
         <div className="dw-end-bot">
-          <span>© 2026 {D.name}</span>
+          <span>© 2026 Emmanuel Danton</span>
           <span>
             <a href={D.cv} onClick={openCv}>{tr("Mon CV")} <Dl /></a>
           </span>
@@ -444,6 +444,8 @@ function useOverlay(onClose) {
       document.removeEventListener('keydown', onKey);
       window.removeEventListener('nav:close-overlay', onClose);
       document.body.style.overflow = '';
+      /* à la fermeture : aucune page décalée sur le côté */
+      if (window.scrollX !== 0) window.scrollTo(0, window.scrollY);
     };
   }, []);
 }
@@ -655,8 +657,9 @@ function ProjectDetail({ p, onClose, onNext }) {
       stepsLabel={tr("Comment je m'y suis pris")}
       cta={
         <React.Fragment>
-          {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="dw-btn dw-btn--main">{tr("Voir le projet")} <Arrow d="ne" pill /></a>}
-          <a href="#contact" className={"dw-btn" + (p.url ? "" : " dw-btn--main")} onClick={onClose}>{tr("Me contacter")} <Arrow d="right" pill /></a>
+          {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="dw-btn dw-btn--main">{tr(p.urlLabel || "Voir le projet")} <Arrow d="ne" pill /></a>}
+          {p.code && <a href={p.code} target="_blank" rel="noreferrer" className={"dw-btn" + (p.url ? "" : " dw-btn--main")}>{tr("Voir le code")} <Arrow d="ne" pill /></a>}
+          <a href="#contact" className={"dw-btn" + (p.url || p.code ? "" : " dw-btn--main")} onClick={onClose}>{tr("Me contacter")} <Arrow d="right" pill /></a>
         </React.Fragment>
       }
       next={{ k: tr("Projet suivant"), label: nx.title.split(",")[0], go: function() { onNext(nx.pn); } }}
@@ -827,7 +830,7 @@ function Contact() {
             </ul>
           </div>
           <div className="fc-bot">
-            <span>© 2026 {D.name}</span>
+            <span>© 2026 Emmanuel Danton</span>
             <span className="fc-soc">
               <a href="https://linkedin.com/in/emmanueldanton" target="_blank" rel="noreferrer" aria-label="LinkedIn">{LOGO_LINKEDIN}</a>
               <a href="https://github.com/emmanueldanton" target="_blank" rel="noreferrer" aria-label="GitHub">{LOGO_GITHUB}</a>
@@ -913,15 +916,30 @@ function App() {
 
   useEffect(() => {
     const ids = ["apropos", "competences", "softskills", "experiences", "projets", "formation", "contact"];
-    let reveals = Array.from(document.querySelectorAll("[data-reveal]"));
+    /* Apparition au défilement : chaque élément [data-reveal] reçoit « in » dès qu'il entre à l'écran
+       ou qu'il est déjà au-dessus. Les éléments ajoutés plus tard (fenêtres, changement de langue)
+       sont pris en compte. Sans IntersectionObserver, tout est affiché d'emblée. */
+    const show = (el) => el.classList.add("in");
+    let io = null, mo = null, scanRaf = 0;
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting || e.boundingClientRect.top < 0) { show(e.target); io.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      const scan = () => { document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => io.observe(el)); };
+      scan();
+      mo = new MutationObserver(() => { cancelAnimationFrame(scanRaf); scanRaf = requestAnimationFrame(scan); });
+      mo.observe(document.getElementById("root"), { childList: true, subtree: true });
+    } else {
+      document.querySelectorAll("[data-reveal]").forEach(show);
+    }
+    const showAll = () => document.querySelectorAll("[data-reveal]").forEach(show);
+    window.addEventListener("beforeprint", showAll);
 
     const tick = () => {
       const vh = window.innerHeight;
       setScrolled(window.scrollY > 40);
-      reveals = reveals.filter((el) => {
-        if (el.getBoundingClientRect().top < vh * 0.9) { el.classList.add("in"); return false; }
-        return true;
-      });
       const mid = window.scrollY + vh * 0.4;
       let current = ids[0];
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.offsetTop <= mid) current = id; });
@@ -938,7 +956,10 @@ function App() {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf); clearTimeout(t1); clearTimeout(t2);
+      window.removeEventListener("beforeprint", showAll);
+      if (io) io.disconnect();
+      if (mo) mo.disconnect();
+      cancelAnimationFrame(raf); cancelAnimationFrame(scanRaf); clearTimeout(t1); clearTimeout(t2);
     };
   }, []);
 

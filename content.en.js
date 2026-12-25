@@ -10,9 +10,9 @@ window.PORTFOLIO_I18N.en = {
       lead: "Junior Project Manager at Ipsos BVA, in the Customer Experience & Platforms team, and Data & AI engineering student at ECE Paris. What I enjoy most is finding a simple solution to a problem.",
       photoAlt: "Portrait of Emmanuel Danton",
       tags: {
-        poste: { v: "Junior Project Manager", k: "Ipsos BVA - customer experience" },
+        poste: { v: "Junior Project Manager", k: "Ipsos BVA - Customer Experience" },
         capteurs: "1,200+ IoT sensors monitored",
-        ventes: { k: "sales - Hupple Store" },
+        ventes: { k: "Sales - Hupple Store" },
       },
     },
     marquee: ["Data analysis", "Data visualisation", "Graphic design", "Adobe Suite", "Automation", "Artificial intelligence", "Project management", "Customer experience", "Dashboards", "Content creation", "Data storytelling", "UI design"],
@@ -37,7 +37,7 @@ window.PORTFOLIO_I18N.en = {
           "I use Medallia every day and keep going deeper into its advanced features",
           "I document processes to spot what can be automated",
         ],
-        tags: ["Medallia", "Customer experience", "Project management", "Documentation", "Automation"],
+        tags: ["Medallia", "Customer Experience", "Project Management", "Documentation", "Automation"],
         detail: {
           brief: "I am a work-study student at Ipsos BVA, in the Customer Experience & Platforms team. The team runs the customer experience programmes of Ipsos clients on Medallia.",
           role: "Junior Project Manager, IT Platforms. I coordinate client programmes with the team, understand needs and look for what can be simplified or automated.",
@@ -173,7 +173,7 @@ window.PORTFOLIO_I18N.en = {
         client: "Personal project - 2026",
         title: "MyFinanx, your budget without giving away your data",
         desc: "Track your spending without creating an account or handing over your data. MyFinanx is a budget app I designed and built on my own: it installs on a phone, gives AI advice and reads receipts.",
-        tags: ["PWA", "JavaScript", "Vite", "AI", "Receipt scanning"],
+        tags: ["PWA", "JavaScript", "Vite", "AI", "Receipt Scanning"],
         media: [{ alt: "MyFinanx dashboard on desktop, with demo data" }, { alt: "MyFinanx on a phone, with demo data" }],
         detail: {
           brief: "With MyFinanx, you follow your budget without creating an account: the data stays on the phone. Other budget apps often keep everything on their servers.",
@@ -251,7 +251,7 @@ window.PORTFOLIO_I18N.en = {
     "Ce qu'en dit ma responsable": "What my manager says",
     "Retour aux expériences": "Back to experience", "Retour aux projets": "Back to projects", "Retour": "Back",
     "Comment ça s'est passé": "How it went", "Comment je m'y suis pris": "How I went about it",
-    "Me contacter": "Contact me", "Voir le projet": "See the project",
+    "Me contacter": "Contact me", "Voir le projet": "See the project", "Voir le code": "See the code", "Voir la boutique": "Visit the shop",
     "Expérience suivante": "Next experience", "Projet suivant": "Next project",
     "On se parle ?": "Let's talk?", "On se parle": "Let's talk", "Une idée, un projet ?": "An idea, a project?",
     "ÉCRIVEZ-MOI - JE RÉPONDS SOUS 48 H - ": "WRITE TO ME - I REPLY WITHIN 48 HOURS - ",

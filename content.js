@@ -15,9 +15,9 @@ window.PORTFOLIO = {
     lead: "Chef de projet junior chez Ipsos BVA, dans l'équipe Expérience Client & Plateformes, et étudiant en cycle ingénieur Data & IA à l'ECE Paris. Ce que j'aime, c'est trouver une solution simple à un problème.",
     photoAlt: "Portrait d'Emmanuel Danton",
     tags: {
-      poste: { v: "Chef de projet junior", k: "Ipsos BVA - expérience client" },
+      poste: { v: "Chef de projet junior", k: "Ipsos BVA - Expérience Client" },
       capteurs: "1 200+ capteurs IoT suivis",
-      ventes: { v: "360+", k: "ventes - Hupple Store" },
+      ventes: { v: "360+", k: "Ventes - Hupple Store" },
     },
   },
 
@@ -57,7 +57,7 @@ window.PORTFOLIO = {
         "J'utilise Medallia au quotidien et j'en approfondis les fonctions avancées",
         "Je documente les processus pour repérer ce qui peut être automatisé",
       ],
-      tags: ["Medallia", "Expérience client", "Gestion de projet", "Documentation", "Automatisation"],
+      tags: ["Medallia", "Expérience Client", "Gestion de Projet", "Documentation", "Automatisation"],
       detail: {
         brief: "Je suis alternant chez Ipsos BVA, au sein de l'équipe Expérience Client & Plateformes. L'équipe fait tourner sur Medallia les programmes d'expérience client des clients d'Ipsos.",
         role: "Chef de projet junior Plateformes IT. Je coordonne avec l'équipe les programmes clients, je comprends les besoins et je cherche ce qui peut être simplifié ou automatisé.",
@@ -145,7 +145,7 @@ window.PORTFOLIO = {
     {
       n: "02", t: "Rendre les chiffres lisibles",
       d: "Des tableaux de bord qu'une équipe ouvre vraiment pour décider. Chez InspiraTec, l'équipe commerciale suivait ses offres dans Power BI ; chez CAD.42, cinq collaborateurs suivaient leurs chantiers en direct.",
-      tags: ["Power BI", "Dash", "Streamlit", "KPI", "Data Modeling", "Excel avancé"],
+      tags: ["Power BI", "Dash", "Streamlit", "KPI", "Data Modeling", "Excel Avancé"],
     },
     {
       n: "03", t: "Faire arriver la bonne donnée",
@@ -160,12 +160,12 @@ window.PORTFOLIO = {
     {
       n: "05", t: "Comprendre ce qui fait acheter",
       d: "Je repère où les visiteurs décrochent avant d'acheter, puis j'ajuste. Sur Hupple Store, plus de 360 ventes, avec des prix, des offres et des publicités corrigés à partir des chiffres.",
-      tags: ["Meta Ads", "Funnel Analytics", "Analyse de conversion", "Webhooks", "KPI"],
+      tags: ["Meta Ads", "Funnel Analytics", "Analyse de Conversion", "Webhooks", "KPI"],
     },
     {
       n: "06", t: "Donner envie d'utiliser un outil",
       d: "Un outil bien présenté est un outil qu'on utilise. Je dessine moi-même les interfaces, les visuels et les graphiques de mes projets, de MyFinanx aux publicités de Hupple Store.",
-      tags: ["Suite Adobe", "Design graphique", "Dataviz", "UI"],
+      tags: ["Suite Adobe", "Design Graphique", "Dataviz", "UI"],
     },
     {
       n: "07", t: "Avancer en équipe sans rien perdre",
@@ -231,6 +231,7 @@ window.PORTFOLIO = {
         { src: "assets/projets/hupple.jpg", alt: "Page d'accueil de la boutique Hupple Store, avec ses trois packs en vedette" },
       ],
       url: "https://hupplemarket.mychariow.com",
+      urlLabel: "Voir la boutique",
       logo: "assets/hupple-logo.png",
       detail: {
         brief: "Plus de 360 ventes et 320 clients dans 14 pays africains, avec un budget publicitaire limité. Les commandes se traitent seules et chaque décision repose sur des chiffres. C'est aussi mon terrain de jeu : je teste, je mesure et j'ajuste à partir de données réelles.",
@@ -259,12 +260,13 @@ window.PORTFOLIO = {
       client: "Projet personnel - 2026",
       title: "MyFinanx, son budget sans donner ses données",
       desc: "Suivre ses dépenses sans créer de compte ni confier ses données. MyFinanx est une application de budget que j'ai conçue et développée seul : elle s'installe sur téléphone, donne des conseils par IA et lit les tickets de caisse.",
-      tags: ["PWA", "JavaScript", "Vite", "IA", "Scan de tickets"],
+      tags: ["PWA", "JavaScript", "Vite", "IA", "Scan de Tickets"],
       media: [
         { src: "assets/projets/myfinanx-desktop.jpg", alt: "Tableau de bord de MyFinanx sur ordinateur, avec des données de démonstration" },
         { src: "assets/projets/myfinanx-mobile.jpg", alt: "MyFinanx sur téléphone, avec des données de démonstration", contain: true },
       ],
       url: "https://myfinanx.vercel.app",
+      code: "https://github.com/emmanueldanton/myfinanx",
       detail: {
         brief: "Avec MyFinanx, on suit son budget sans créer de compte : les données restent sur le téléphone. Les autres applications de budget gardent souvent tout sur leurs serveurs.",
         role: "J'ai mené le projet de bout en bout, de la conception à la mise en ligne.",
