@@ -180,6 +180,45 @@ function Nav({ scrolled, active, onOpenAbout }) {
     };
   }, [open]);
 
+  // La pilule vérifie que son contenu tient et se resserre par paliers (voir data-serre dans portfolio.css) :
+  // 1 liens dans le menu, 2 espaces réduits, 3 « CV » seul, 4 point sans le nom.
+  React.useLayoutEffect(function() {
+    var nav = navRef.current, wrap = nav.querySelector(".wrap"), droite = nav.querySelector(".nav-right");
+    function ajuster() {
+      nav.removeAttribute("data-serre");
+      for (var palier = 1; palier <= 4; palier++) {
+        if (droite.getBoundingClientRect().right <= wrap.getBoundingClientRect().right - 2) return;
+        nav.setAttribute("data-serre", "1 2 3 4".slice(0, palier * 2 - 1));
+      }
+    }
+    ajuster();
+    if (!window.ResizeObserver) { window.addEventListener("resize", ajuster); return function() { window.removeEventListener("resize", ajuster); }; }
+    var ro = new ResizeObserver(ajuster);
+    [nav, droite, nav.querySelector(".brand"), nav.querySelector(".nav-links")].forEach(function(e) { ro.observe(e); });
+    return function() { ro.disconnect(); };
+  }, []);
+
+  // Zoom à deux doigts : l'en-tête suit la partie visible de la page et garde sa taille, au lieu de sortir de l'écran.
+  useEffect(function() {
+    var vv = window.visualViewport, nav = navRef.current, attente = 0;
+    if (!vv) return;
+    function suivre() {
+      attente = 0;
+      var k = 1 / vv.scale;
+      nav.style.transform = vv.scale > 1.01
+        ? "translate(" + vv.offsetLeft + "px," + (vv.offsetTop - nav.offsetTop * (1 - k)) + "px) scale(" + k + ")"
+        : "";
+    }
+    function demander() { if (!attente) attente = requestAnimationFrame(suivre); }
+    vv.addEventListener("resize", demander);
+    vv.addEventListener("scroll", demander);
+    return function() {
+      cancelAnimationFrame(attente);
+      vv.removeEventListener("resize", demander);
+      vv.removeEventListener("scroll", demander);
+    };
+  }, []);
+
   function handleLink(e, id) {
     e.preventDefault();
     close();
@@ -204,7 +243,7 @@ function Nav({ scrolled, active, onOpenAbout }) {
   return (
     <nav ref={navRef} className={"nav" + (scrolled ? " scrolled" : "") + (open ? " open" : "")}>
       <div className="wrap">
-        <a href="#top" className="brand" onClick={handleBrand}><span className="dot"></span>E. Danton</a>
+        <a href="#top" className="brand" onClick={handleBrand}><span className="dot"></span><span className="brand-nom">E. Danton</span></a>
         <div className="nav-links">
           {NAV.map((n) => (
             <a key={n.id} href={"#" + n.id} className={active === n.id ? "active" : ""} onClick={(e) => handleLink(e, n.id)}>{n.label}</a>
@@ -212,7 +251,7 @@ function Nav({ scrolled, active, onOpenAbout }) {
         </div>
         <div className="nav-right">
           <button type="button" className="nav-lang" aria-label={tr("Langue")} onClick={function() { switchLang(LANG === "fr" ? "en" : "fr"); }}>{LANG === "fr" ? "EN" : "FR"}</button>
-          <a href={D.cv} className="nav-cta" onClick={openCv}>{tr("Mon CV")} <Dl /></a>
+          <a href={D.cv} className="nav-cta" aria-label={tr("Mon CV")} onClick={openCv}><span className="cv-long">{tr("Mon CV")}</span><span className="cv-court">CV</span> <Dl /></a>
           <button className="nav-burger" aria-label={tr("Menu")} aria-expanded={open} onClick={() => setOpen(!open)}>
             <span></span><span></span><span></span>
           </button>

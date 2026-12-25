@@ -191,8 +191,8 @@ window.PORTFOLIO = {
     {
       pn: "01",
       client: "Erasmus+ - Université de Saragosse - juillet 2026",
-      title: "CaRental, 6,54 € par client avec 85 % de clients satisfaits",
-      desc: "La flotte de navettes la moins chère qui garde au moins 85 % de clients satisfaits : 6,54 € par client. Nous l'avons trouvée en comparant plus de 100 scénarios, en équipe internationale de quatre, pour une agence de location d'aéroport. Projet Erasmus+ à l'Université de Saragosse.",
+      title: "CaRental, 6,54 € par client avec 85 % de clients satisfaits",
+      desc: "La flotte de navettes la moins chère qui garde au moins 85 % de clients satisfaits : 6,54 € par client. Nous l'avons trouvée en comparant plus de 100 scénarios, en équipe internationale de quatre, pour une agence de location d'aéroport. Projet Erasmus+ à l'Université de Saragosse.",
       tags: ["JaamSim", "Simulation", "Python", "Optimisation", "Anglais"],
       media: [
         { src: "assets/projets/carental-resultats.jpg", alt: "Diapositive de résultats : compromis entre coût et qualité de service pour chaque scénario" },
@@ -200,19 +200,19 @@ window.PORTFOLIO = {
       ],
       url: null,
       detail: {
-        brief: "Nous avons trouvé la flotte de navettes la moins chère qui garde au moins 85 % de clients satisfaits : 6,54 € par client. La question venait d'une agence de location de voitures d'aéroport.",
+        brief: "Nous avons trouvé la flotte de navettes la moins chère qui garde au moins 85 % de clients satisfaits : 6,54 € par client. La question venait d'une agence de location de voitures d'aéroport.",
         role: "Au sein d'une équipe internationale de quatre personnes, j'ai pris en charge l'analyse des données et la présentation des résultats.",
-        result: "Après plus de 100 scénarios comparés, nous avons recommandé une configuration à 6,54 € par client, présentée en anglais à l'Université de Saragosse.",
+        result: "Après plus de 100 scénarios comparés, nous avons recommandé une configuration à 6,54 € par client, présentée en anglais à l'Université de Saragosse.",
         steps: [
-          { n: "01", title: "Un objectif chiffré", desc: "Nous avons traduit la question de l'agence en objectif chiffré : le coût par client le plus bas, avec au moins 85 % de clients satisfaits." },
+          { n: "01", title: "Un objectif chiffré", desc: "Nous avons traduit la question de l'agence en objectif chiffré : le coût par client le plus bas, avec au moins 85 % de clients satisfaits." },
           { n: "02", title: "Tester sans risque", desc: "Nous avons reproduit les navettes et le comptoir de location dans JaamSim, un logiciel de simulation. Ce qui veut dire qu'on pouvait tout essayer sans toucher à la vraie agence." },
           { n: "03", title: "Trouver le meilleur compromis", desc: "J'ai analysé en Python plus de 100 configurations pour trouver le meilleur compromis entre coût et qualité de service." },
           { n: "04", title: "Convaincre le jury", desc: "J'ai présenté en anglais les résultats et notre recommandation devant le jury du programme." },
         ],
         facts: [
           { v: "100+", k: "scénarios simulés" },
-          { v: "6,54 €", k: "par client, la configuration retenue" },
-          { v: "85 %", k: "de clients satisfaits au minimum" },
+          { v: "6,54 €", k: "par client, la configuration retenue" },
+          { v: "85 %", k: "de clients satisfaits au minimum" },
         ],
         gallery: [
           { src: "assets/photos/saragosse-groupe.jpg", alt: "Le groupe Erasmus+ réuni dans le grand escalier de l'Université de Saragosse", cap: "Saragosse, juillet 2026 : le groupe du programme Erasmus+", pos: "50% 88%" },
@@ -279,7 +279,7 @@ window.PORTFOLIO = {
         ],
         facts: [
           { v: "0", k: "compte à créer" },
-          { v: "100 %", k: "des données sur l'appareil" },
+          { v: "100 %", k: "des données sur l'appareil" },
           { v: "IA", k: "des conseils sur le budget" },
         ],
         gallery: [

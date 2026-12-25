@@ -1923,3 +1923,57 @@ a:has(> .ar), button:has(> .ar){ white-space:nowrap; }
 .xb-mark{ width:auto; height:auto; padding:0; overflow:hidden; border-radius:10px; }
 .xb-mark img{ width:96px; height:auto; display:block; }
 @media(max-width:1000px){ .xb-mark{ width:auto; height:auto; border-radius:8px; } .xb-mark img{ width:72px; height:auto; } }
+
+/* ============================================================
+   STABILITÉ AU ZOOM (navigateur, deux doigts, texte agrandi, petits téléphones)
+   ============================================================ */
+/* En-tête : rien ne se comprime ni ne passe à la ligne ; app.jsx mesure la pilule
+   et ajoute un palier à data-serre tant que le contenu dépasse. */
+.nav{ transform-origin:0 0; }
+.nav .wrap > *, .nav-right > *{ flex-shrink:0; }
+.nav-links a, .nav-cta{ white-space:nowrap; }
+.cv-court{ display:none; }
+/* 1 : les liens passent dans le menu, la pilule prend la largeur comme sur téléphone */
+.nav[data-serre~="1"] .wrap{ width:calc(100% - 2 * var(--pad)); }
+.nav[data-serre~="1"] .nav-links{ display:none; }
+.nav[data-serre~="1"] .nav-burger{ display:flex; }
+.nav[data-serre~="1"].open .nav-menu{ opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0); }
+/* 2 : espaces réduits */
+.nav[data-serre~="2"] .wrap{ padding-left:13px; gap:8px; }
+.nav[data-serre~="2"] .brand{ gap:7px; }
+.nav[data-serre~="2"] .nav-right{ gap:4px; }
+.nav[data-serre~="2"] .nav-cta{ padding:0 14px; }
+/* 3 : « CV » à la place de « Mon CV », pilule un peu plus large */
+.nav[data-serre~="3"] .wrap{ width:calc(100% - 24px); max-width:none; }
+.nav[data-serre~="3"] .nav-menu{ left:12px; right:12px; }
+.nav[data-serre~="3"] .cv-long{ display:none; }
+.nav[data-serre~="3"] .cv-court{ display:inline; }
+/* 4 : le point seul, sans le nom */
+.nav[data-serre~="4"] .brand-nom{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+/* Menu ouvert : jamais plus haut que l'écran, il défile à l'intérieur */
+.nav-menu{ max-height:calc(100vh - 92px); max-height:calc(100dvh - 92px); overflow-y:auto; overscroll-behavior:contain; }
+.nav-menu a{ flex-shrink:0; }
+@media(max-height:540px){
+  .nav-menu a{ font-size:20px; padding:11px 16px; }
+}
+@media(max-height:540px) and (min-width:480px){
+  .nav-menu{ display:grid; grid-template-columns:1fr 1fr; }
+}
+
+/* Héros : le portrait reste lisible quand la fenêtre est très basse, les boutons ne dépassent jamais */
+@media(max-width:560px) and (max-height:480px){ .hx{ --hx-d:min(44vw, 200px); } }
+@media(max-width:560px){ .hx-actions{ flex-wrap:wrap; } }
+@media(max-width:345px){
+  .hx-actions{ gap:6px; }
+  .hx-actions .hx-btn, .t-bleu .hx-actions .hx-btn, .hx-actions .hx-btn:has(.ar--pill), .t-bleu .hx-actions .hx-btn:has(.ar--pill){ padding:0 5px 0 11px; gap:5px; font-size:12.5px; }
+  .hx-actions .ar--pill{ width:26px; height:26px; }
+}
+@media(max-width:900px){ .kb{ grid-template-columns:minmax(0, 1fr); } }
+@media(max-width:319px){
+  .hx-stage, .sb-tiles{ grid-template-columns:minmax(0, 1fr); }
+  .kb{ padding:28px 18px; }
+  .kb h2{ font-size:38px; }
+}
+/* Tablette et ordinateur zoomé : le petit graphique ne touche plus le nom */
+@media(min-width:561px) and (max-width:1000px){ img.hx-spark--1.hx-chart{ top:0; } }
